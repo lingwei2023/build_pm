@@ -80,11 +80,11 @@
 			default-state = "off";
 		};
 
-		wan-led {
-			label = "wan-yellow";
-			gpios = <&portc 4 GPIO_ACTIVE_HIGH>;
-			default-state = "off";
-		};
+		//wan-led {
+		//	label = "wan-yellow";
+		//	gpios = <&portc 4 GPIO_ACTIVE_HIGH>;
+		//	default-state = "off";
+		//};
 
 		sys_led {
 			gpios = <&portg 1 GPIO_ACTIVE_HIGH>;
@@ -178,17 +178,17 @@
 		vin-supply = <&vcc5v0_sys>;
 	};
 
-	vcc3v3_wifi: vcc3v3-wifi {
-		compatible = "regulator-fixed";
-		regulator-name = "vcc3v3_wifi";
-		regulator-boot-on;
-		regulator-always-on;
-		regulator-min-microvolt = <3300000>;
-		regulator-max-microvolt = <3300000>;
-		enable-active-high;
-		gpios = <&porta 1 GPIO_ACTIVE_HIGH>;
-		vin-supply = <&vcc5v0_sys>;
-	};
+	//vcc3v3_wifi: vcc3v3-wifi {
+	//	compatible = "regulator-fixed";
+	//	regulator-name = "vcc3v3_wifi";
+	//	regulator-boot-on;
+	//	regulator-always-on;
+	//	regulator-min-microvolt = <3300000>;
+	//	regulator-max-microvolt = <3300000>;
+	//	enable-active-high;
+	//	gpios = <&porta 1 GPIO_ACTIVE_HIGH>;
+	//	vin-supply = <&vcc5v0_sys>;
+	//};
 
 	i2c11: i2c@11 {
 		compatible = "i2c-gpio";

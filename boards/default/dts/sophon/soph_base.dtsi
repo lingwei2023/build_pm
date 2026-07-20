@@ -616,7 +616,7 @@
 	};
 
 	mtl_rx_setup: rx-queues-config {
-		snps,rx-queues-to-use = <8>;
+		snps,rx-queues-to-use = <2>;
 		queue0 {};
 		queue1 {};
 		queue2 {};
@@ -628,7 +628,7 @@
 	};
 
 	mtl_tx_setup: tx-queues-config {
-		snps,tx-queues-to-use = <8>;
+		snps,tx-queues-to-use = <2>;
 		queue0 {};
 		queue1 {};
 		queue2 {};
