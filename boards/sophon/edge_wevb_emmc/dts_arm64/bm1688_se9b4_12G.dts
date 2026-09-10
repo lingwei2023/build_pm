@@ -10,7 +10,7 @@
 	};
 
 	chosen {
-		stdout-path = "serial2"; // "serial0:115200n8", no arguments means no re-initialization
+		stdout-path = "serial2:115200n8";
 	};
 
 	memory@100000000 {

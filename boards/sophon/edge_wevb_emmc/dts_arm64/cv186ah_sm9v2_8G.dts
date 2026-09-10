@@ -10,7 +10,7 @@
 	};
 
 	chosen {
-		stdout-path = "serial0"; // "serial0:115200n8", no arguments means no re-initialization
+		stdout-path = "serial0:115200n8";
 	};
 
 	cpus {
