@@ -28,13 +28,17 @@
 		//0x1_7A00_0000 - 0x1_DA00_0000 for TPU (owner: zhuolin.li@sophgo.com)
 		ion_for_npu: ion_npu_mem {
 			compatible = "npu-region";
-			reg = <0x1 0x7A000000 0x0 0x60000000>; // 1.5G, for TPU
+			//reg = <0x1 0x7A000000 0x0 0x60000000>; // 1.5G, for TPU
+			//0x1_7A00_0000 - 1 AA00 0000 for TPU (modifyby: mengfanbo)
+			reg = <0x1 0x7A000000 0x0 0x30000000>; //  768MB, for TPU
 		};
 
 		//0x2_0000_0000 - 0x3_0000_0000 for VPP (owner: kenneth.liu@sophgo.com)
 		ion_for_vpp: ion_vpp_mem {
 			compatible = "vpp-region";
-			reg = <0x2 0x00000000 0x1 0x00000000>; // 4G, for VPP
+			//reg = <0x2 0x00000000 0x1 0x00000000>; // 4G, for VPP
+			//0x2_0000_0000 - 2 3000 0000 for VPP (modifyby: mengfanbo)
+			reg = <0x2 0x00000000 0x0 0x30000000>; // 768MB, for VPP
 		};
 #endif
 	};
@@ -140,6 +144,7 @@
 		gpios = <&portg 11 GPIO_ACTIVE_HIGH>;
 	};
 
+#if 0
 	vcc5v0_sys: vcc5v0-sys {
 		compatible = "regulator-fixed";
 		regulator-name = "vcc5v0_sys";
@@ -224,6 +229,7 @@
 		gpios = <&porta 1 GPIO_ACTIVE_HIGH>;
 		vin-supply = <&vcc5v0_sys>;
 	};
+#endif
 
 	i2c11: i2c@11 {
 		compatible = "i2c-gpio";
@@ -293,4 +299,197 @@
 
 &uart6 {
 	status = "okay";
+};
+
+
+&cif_v4l2 {
+       ports {
+               #address-cells = <1>;
+               #size-cells = <0>;
+               cif_in: port@0 {
+                       reg = <0>;
+                       cif_in_ep0: endpoint@0 {
+                               remote-endpoint = <&sensor0_out>;
+                       };
+                       cif_in_ep1: endpoint@1 {
+                               remote-endpoint = <&sensor1_out>;
+                       };
+                       cif_in_ep2: endpoint@2 {
+                               remote-endpoint = <&sensor2_out>;
+                       };
+                       cif_in_ep3: endpoint@3 {
+                               remote-endpoint = <&sensor3_out>;
+                       };
+                       cif_in_ep4: endpoint@4 {
+                               remote-endpoint = <&sensor4_out>;
+                       };
+                       cif_in_ep5: endpoint@5 {
+                               remote-endpoint = <&sensor5_out>;
+                       };
+                       cif_in_ep6: endpoint@6 {
+                               remote-endpoint = <&sensor6_out>;
+                       };
+                       cif_in_ep7: endpoint@7 {
+                               remote-endpoint = <&sensor7_out>;
+                       };
+                       cif_in_ep8: endpoint@8 {
+                               remote-endpoint = <&sensor8_out>;
+                       };
+                       cif_in_ep9: endpoint@9 {
+                               remote-endpoint = <&sensor9_out>;
+                       };
+                       cif_in_ep10: endpoint@10 {
+                               remote-endpoint = <&sensor10_out>;
+                       };
+                       cif_in_ep11: endpoint@11 {
+                               remote-endpoint = <&sensor11_out>;
+                       };
+               };
+       };
+};
+
+&i2c3 {
+    sensor0@1{
+            status = "okay";
+            compatible = "v4l2,sensor0";
+            reg = <0x01>;
+			reset-gpios = <&portg 5 GPIO_ACTIVE_HIGH>;   /* XSHUTDOWN, GPIO 293 */
+            port {
+                    sensor0_out: endpoint {
+                        remote-endpoint = <&cif_in_ep0>;
+                };
+            };
+       };
+
+
+    sensor1@2{
+            status = "okay";
+            compatible = "v4l2,sensor1";
+             reg = <0x02>;
+            port {
+                    sensor1_out: endpoint {
+                        remote-endpoint = <&cif_in_ep1>;
+                };
+            };
+       };
+
+
+    sensor2@3{
+               status = "okay";
+               compatible = "v4l2,sensor2";
+               reg = <0x03>;
+               port {
+                       sensor2_out: endpoint {
+                               remote-endpoint = <&cif_in_ep2>;
+                       };
+               };
+       };
+
+
+
+    sensor3@4{
+               status = "okay";
+               compatible = "v4l2,sensor3";
+               reg = <0x04>;
+               port {
+                       sensor3_out: endpoint {
+                               remote-endpoint = <&cif_in_ep3>;
+                       };
+               };
+       };
+
+
+
+    sensor4@5{
+               status = "okay";
+               compatible = "v4l2,sensor4";
+               reg = <0x05>;
+               port {
+                       sensor4_out: endpoint {
+                               remote-endpoint = <&cif_in_ep4>;
+                       };
+               };
+       };
+
+
+
+    sensor5@6{
+               status = "okay";
+               compatible = "v4l2,sensor5";
+               reg = <0x06>;
+               port {
+                       sensor5_out: endpoint {
+                               remote-endpoint = <&cif_in_ep5>;
+                       };
+               };
+       };
+
+
+
+    sensor6@7{
+               status = "okay";
+               compatible = "v4l2,sensor6";
+               reg = <0x07>;
+               port {
+                       sensor6_out: endpoint {
+                               remote-endpoint = <&cif_in_ep6>;
+                       };
+               };
+       };
+
+    sensor7@8{
+               status = "okay";
+               compatible = "v4l2,sensor7";
+               reg = <0x08>;
+               port {
+                       sensor7_out: endpoint {
+                               remote-endpoint = <&cif_in_ep7>;
+                       };
+               };
+       };
+
+    sensor8@9{
+               status = "okay";
+               compatible = "v4l2,sensor8";
+               reg = <0x09>;
+               port {
+                       sensor8_out: endpoint {
+                               remote-endpoint = <&cif_in_ep8>;
+                       };
+               };
+       };
+
+    sensor9@a{
+               status = "okay";
+               compatible = "v4l2,sensor9";
+               reg = <0x0a>;
+               port {
+                       sensor9_out: endpoint {
+                               remote-endpoint = <&cif_in_ep9>;
+                       };
+               };
+       };
+
+    sensor10@b{
+               status = "okay";
+               compatible = "v4l2,sensor10";
+               reg = <0x0b>;
+               port {
+                       sensor10_out: endpoint {
+                               remote-endpoint = <&cif_in_ep10>;
+                       };
+               };
+       };
+
+
+    sensor11@c{
+               status = "okay";
+               compatible = "v4l2,sensor11";
+               reg = <0x0c>;
+               port {
+                       sensor11_out: endpoint {
+                               remote-endpoint = <&cif_in_ep11>;
+                       };
+               };
+       };
 };

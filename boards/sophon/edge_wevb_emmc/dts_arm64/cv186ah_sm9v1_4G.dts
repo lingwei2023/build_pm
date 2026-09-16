@@ -143,6 +143,7 @@
 		gpios = <&portg 11 GPIO_ACTIVE_HIGH>;
 	};
 
+#if 0
 	vcc5v0_sys: vcc5v0-sys {
 		compatible = "regulator-fixed";
 		regulator-name = "vcc5v0_sys";
@@ -227,7 +228,7 @@
 		gpios = <&porta 1 GPIO_ACTIVE_HIGH>;
 		vin-supply = <&vcc5v0_sys>;
 	};
-
+#endif
 	i2c11: i2c@11 {
 		compatible = "i2c-gpio";
 		sda-gpios = <&porte 3 GPIO_ACTIVE_HIGH>;
@@ -347,6 +348,7 @@
             status = "okay";
             compatible = "v4l2,sensor0";
             reg = <0x01>;
+			reset-gpios = <&portg 5 GPIO_ACTIVE_HIGH>;   /* XSHUTDOWN, GPIO 293 */
             port {
                     sensor0_out: endpoint {
                         remote-endpoint = <&cif_in_ep0>;
